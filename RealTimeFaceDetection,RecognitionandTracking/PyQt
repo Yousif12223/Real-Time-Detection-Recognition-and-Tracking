@@ -1,0 +1,23 @@
+from PyQt5.QtWidgets import QApplication, QWidget, QPushButton
+import sys
+from face_recognition import start_face_recognition
+class App(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        btn = QPushButton('Start Face Recognition', self)
+        btn.clicked.connect(self.on_start)
+        btn.resize(btn.sizeHint())
+        btn.move(50, 50)       
+        self.setGeometry(300, 300, 300, 200)
+        self.setWindowTitle('Face Recognition App')    
+        self.show()
+
+    def on_start(self):
+        start_face_recognition()
+
+app = QApplication(sys.argv)
+ex = App()
+sys.exit(app.exec_())
